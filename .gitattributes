@@ -1,0 +1,8 @@
+# Normalize repository text to LF so evidence checksums remain stable.
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.p12 binary
+*.pfx binary
+*.key binary

@@ -1,0 +1,17 @@
+  Instance ID: pqc-pki-CA
+  Active: True
+  Nuxwdog Enabled: False
+  Unsecure Port: 8080
+  Secure Port: 8443
+  Tomcat Port: 8005
+
+  CA Subsystem:
+    SD Manager:          True
+    SD Name:             PQC-PKI-REDHAT-CONSULTING
+    SD Registration URL: https://pqc-pki.redhat.consulting:8443
+    Enabled:             True
+    Unsecure URL:        http://pqc-pki:8080/ca/ee/ca
+    Secure Agent URL:    https://pqc-pki:8443/ca/agent/ca
+    Secure EE URL:       https://pqc-pki:8443/ca/ee/ca
+    Secure Admin URL:    https://pqc-pki:8443/ca/services
+    PKI Console URL:     https://pqc-pki:8443/ca

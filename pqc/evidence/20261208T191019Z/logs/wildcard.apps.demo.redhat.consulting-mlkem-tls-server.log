@@ -1,0 +1,2 @@
+error setting certificate
+40676780D07B0000:error:0A0000F7:SSL routines:ssl_set_cert:unknown certificate type:ssl/ssl_rsa.c:270:

@@ -1,0 +1,4 @@
+subject=O=PQC-PKI-REDHAT-CONSULTING, OU=pqc-pki-CA, CN=pqc-pki.redhat.consulting
+issuer=CN=redhat.consulting Lab PQC Root CA
+notBefore=Dec  8 19:01:39 2026 GMT
+notAfter=Nov 27 19:01:39 2028 GMT

@@ -1,0 +1,87 @@
+# Dogtag PKI 11.9 — ML-DSA-65 root CA
+#
+# Copy to /root/pki/ca.cfg on the PQC host, replace every CHANGE_ME value,
+# then:
+#   chmod 600 /root/pki/ca.cfg
+#   pkispawn --precheck -s CA -f /root/pki/ca.cfg
+#   pkispawn -s CA -f /root/pki/ca.cfg --debug
+#
+# This file contains plain-text passwords. Never commit the filled-in copy.
+
+[DEFAULT]
+pki_instance_name=pqc-pki-CA
+pki_hostname=pqc-pki.redhat.consulting
+pki_https_port=8443
+pki_http_port=8080
+
+# Bootstrap administrator: ML-DSA-65
+pki_admin_key_type=mldsa
+pki_admin_key_size=65
+pki_admin_key_algorithm=ML-DSA-65
+
+# Bootstrap administrator client NSS database
+pki_client_dir=/root/pki/pqc-pki-CA
+pki_client_database_dir=/root/pki/pqc-pki-CA/certs_db
+pki_client_database_password=CHANGE_ME_CLIENT_DB
+pki_client_admin_cert_p12=/root/pki/pqc-pki-CA/ca_admin_cert.p12
+pki_client_pkcs12_password=CHANGE_ME_PKCS12
+
+# Internal LDAP (389-ds)
+pki_ds_hostname=pqc-pki.redhat.consulting
+pki_ds_bind_dn=cn=Directory Manager
+pki_ds_ldaps_port=636
+pki_ds_password=CHANGE_ME_DIRECTORY_MANAGER
+pki_ds_secure_connection=True
+pki_ds_secure_connection_ca_pem_file=/root/pki/ds_ca.pem
+pki_ds_remove_data=True
+pki_ds_database=pqc-pki-ca
+pki_ds_base_dn=dc=pqc-pki,dc=redhat,dc=consulting
+
+# Security domain
+pki_security_domain_hostname=pqc-pki.redhat.consulting
+pki_security_domain_name=PQC-PKI-REDHAT-CONSULTING
+pki_security_domain_https_port=8443
+pki_security_domain_password=CHANGE_ME_SECURITY_DOMAIN
+
+[Tomcat]
+pki_ajp_port=8009
+pki_tomcat_server_port=8005
+
+[CA]
+pki_import_admin_cert=False
+
+# ML-DSA-65 CA signing key and requested issuer CN
+pki_ca_signing_key_type=mldsa
+pki_ca_signing_key_size=65
+pki_ca_signing_key_algorithm=ML-DSA-65
+pki_ca_signing_signing_algorithm=ML-DSA-65
+pki_ca_signing_subject_dn=CN=redhat.consulting Lab PQC Root CA
+
+pki_ocsp_signing_key_type=mldsa
+pki_ocsp_signing_key_size=65
+pki_ocsp_signing_key_algorithm=ML-DSA-65
+pki_ocsp_signing_signing_algorithm=ML-DSA-65
+
+pki_audit_signing_key_type=mldsa
+pki_audit_signing_key_size=65
+pki_audit_signing_key_algorithm=ML-DSA-65
+pki_audit_signing_signing_algorithm=ML-DSA-65
+
+pki_subsystem_key_type=mldsa
+pki_subsystem_key_size=65
+pki_subsystem_key_algorithm=ML-DSA-65
+
+pki_sslserver_key_type=mldsa
+pki_sslserver_key_size=65
+pki_sslserver_key_algorithm=ML-DSA-65
+
+pki_admin_email=caadmin@pqc-pki.redhat.consulting
+pki_admin_name=caadmin
+pki_admin_nickname=caadmin
+pki_admin_password=CHANGE_ME_ADMIN
+pki_admin_uid=caadmin
+
+# If the TLS handshake exceeds Tomcat's default limits, add to the instance
+# tomcat.conf:
+#   JAVA_OPTS="$JAVA_OPTS -Djdk.tls.maxHandshakeMessageSize=131072"
+#   JAVA_OPTS="$JAVA_OPTS -Djdk.tls.maxCertificateChainLength=15"

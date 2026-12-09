@@ -1,0 +1,11 @@
+# Never commit credentials or generated PKI material
+*.p12
+*.pfx
+*.pem
+*.key
+*.password
+deploy/*.cfg
+!deploy/*.cfg.example
+
+# Public chain bundles in the evidence folder are safe to track
+!pqc/evidence/**/*.pem

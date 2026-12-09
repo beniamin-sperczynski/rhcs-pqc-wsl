@@ -1,0 +1,17 @@
+# WSL configuration for RHEL-10.2-PKI
+#
+# Copy to /etc/wsl.conf inside the distro, then:
+#   wsl.exe --terminate RHEL-10.2-PKI
+#
+# Add to /etc/hosts inside the distro:
+#   127.0.1.1   pqc-pki.redhat.consulting pqc-pki
+
+[boot]
+systemd=true
+
+[network]
+hostname=pqc-pki
+generateHosts=false
+
+[user]
+default=pkiadmin

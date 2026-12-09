@@ -1,0 +1,10 @@
+  Domain: PQC-PKI-REDHAT-CONSULTING
+
+  CA Subsystem:
+
+    Host ID: CA pqc-pki.redhat.consulting 8443
+    Hostname: pqc-pki.redhat.consulting
+    Port: 8080
+    Secure Port: 8443
+    Domain Manager: TRUE
+

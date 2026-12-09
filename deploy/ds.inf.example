@@ -1,0 +1,22 @@
+# 389-ds-base 3.x instance configuration — EXCERPT
+#
+# Do not use this file as a complete ds.inf. Start with:
+#   dscreate create-template ds.inf
+# then set the keys shown below and keep the rest of the generated file.
+
+[general]
+full_machine_name = pqc-pki.redhat.consulting
+start = True
+strict_host_checking = False
+
+[slapd]
+instance_name = localhost
+port = 389
+secure_port = 636
+root_password = CHANGE_ME_DIRECTORY_MANAGER
+self_sign_cert = True
+self_sign_cert_valid_months = 12
+
+[backend-userroot]
+suffix = dc=redhat,dc=consulting
+create_suffix_entry = True

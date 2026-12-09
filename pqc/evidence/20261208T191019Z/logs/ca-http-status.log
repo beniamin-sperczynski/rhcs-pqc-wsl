@@ -1,0 +1,8 @@
+{
+  "Response" : {
+    "State" : "1",
+    "Type" : "CA",
+    "Status" : "running",
+    "Version" : "11.9.0"
+  }
+}
